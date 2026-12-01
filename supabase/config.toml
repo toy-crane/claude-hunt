@@ -168,13 +168,12 @@ max_indexes = 5
 enabled = true
 # The base URL of your website. Used as an allow-list for redirects and for constructing URLs used
 # in emails.
-site_url = "https://claude-hunt.localhost"
+site_url = "http://localhost:3000"
 # A list of *exact* URLs that auth providers are permitted to redirect to post authentication.
-# Served via portless (https://claude-hunt.localhost); the wildcard covers worktree
-# subdomains (https://<worktree>.claude-hunt.localhost).
+# The port wildcard covers worktree dev servers that Next.js moves to 3001, 3002, ...
 additional_redirect_urls = [
-  "https://claude-hunt.localhost/auth/callback",
-  "https://*.claude-hunt.localhost/auth/callback",
+  "http://localhost:3000/auth/callback",
+  "http://localhost:*/auth/callback",
 ]
 # How long tokens are valid for, in seconds. Defaults to 3600 (1 hour), maximum 604,800 (1 week).
 jwt_expiry = 3600
